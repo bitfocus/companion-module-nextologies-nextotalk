@@ -6,7 +6,7 @@ Mirror: https://github.com/nxto-tv/companion-module-nextologies-nextotalk (push 
 Registry: Bitfocus Developer Portal, listed since v1.0.0 (July 2026)
 
 Releases so far: v1.0.0, v1.0.1 (review fixes), v1.0.2 (room names drawn into the key image),
-v1.0.3 (fixes for the v1.0.2 review, pending).
+v1.0.3 (fixes for the v1.0.2 review, pending), v1.0.4 (a key moved to another room no longer stays listed under the old one).
 
 ---
 

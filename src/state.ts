@@ -51,6 +51,16 @@ export class ModuleState {
 			if (oldActionId) {
 				delete this.actionIdMeetingIdMap[oldActionId]
 			}
+			// Drop this action's old meeting from the reverse map when the key moves to another
+			// room; otherwise persisted_room_meta reports the same sdKeyId under both meetings.
+			const oldMeetingId = this.actionIdMeetingIdMap[actionId]
+			if (
+				oldMeetingId !== undefined &&
+				oldMeetingId !== meetingId &&
+				this.meetingIdActionIdMap[oldMeetingId] === actionId
+			) {
+				delete this.meetingIdActionIdMap[oldMeetingId]
+			}
 
 			this.actionIdMeetingIdMap[actionId] = meetingId
 			this.meetingIdActionIdMap[meetingId] = actionId

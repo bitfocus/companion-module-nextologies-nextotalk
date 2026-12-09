@@ -23,3 +23,33 @@ describe('ModuleState.updateMicStatus', () => {
 		expect(info?.isMuted).toBe(false)
 	})
 })
+
+describe('ModuleState.mapActionToMeeting', () => {
+	it('drops the old meeting when a key moves to another room', () => {
+		const state = new ModuleState()
+		state.mapActionToMeeting('action-1', 'meeting-a')
+		state.mapActionToMeeting('action-1', 'meeting-b')
+
+		expect(state.meetingIdActionIdMap).toEqual({ 'meeting-b': 'action-1' })
+		expect(state.actionIdMeetingIdMap).toEqual({ 'action-1': 'meeting-b' })
+	})
+
+	it('keeps one key per meeting and one meeting per key across a swap', () => {
+		const state = new ModuleState()
+		state.mapActionToMeeting('action-1', 'meeting-a')
+		state.mapActionToMeeting('action-2', 'meeting-b')
+		state.mapActionToMeeting('action-1', 'meeting-b')
+
+		expect(state.meetingIdActionIdMap).toEqual({ 'meeting-b': 'action-1' })
+		expect(state.actionIdMeetingIdMap).toEqual({ 'action-1': 'meeting-b' })
+	})
+
+	it('re-mapping the same pair changes nothing', () => {
+		const state = new ModuleState()
+		state.mapActionToMeeting('action-1', 'meeting-a')
+		state.mapActionToMeeting('action-1', 'meeting-a')
+
+		expect(state.meetingIdActionIdMap).toEqual({ 'meeting-a': 'action-1' })
+		expect(state.actionIdMeetingIdMap).toEqual({ 'action-1': 'meeting-a' })
+	})
+})
